@@ -8,7 +8,7 @@ import co.usta.taller_monolito.factura.model.Factura;
 import co.usta.taller_monolito.factura.repository.FacturaRepository;
 import co.usta.taller_monolito.factura.service.FacturaService;
 import co.usta.taller_monolito.pedido.model.Pedido;
-import co.usta.taller_monolito.pedido.service.PedidoService;
+import co.usta.taller_monolito.pedido.api.PedidoAPI;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -19,7 +19,7 @@ import java.time.LocalDateTime;
 import java.util.List;
 
 /**
- * Servicio de facturas. Depende de {@link PedidoService} para validar y marcar
+ * Servicio de facturas. Depende de {@link PedidoAPI} para validar y marcar
  * el pedido como facturado, manteniendo la coherencia entre los dominios
  * Pedidos y Facturas dentro del mismo monolito.
  */
@@ -30,7 +30,7 @@ public class FacturaServiceImpl implements FacturaService {
     private static final BigDecimal TASA_IVA = new BigDecimal("0.19");
 
     private final FacturaRepository facturaRepository;
-    private final PedidoService pedidoService;
+    private final PedidoAPI pedidoAPI;
 
     @Override
     @Transactional
@@ -40,7 +40,7 @@ public class FacturaServiceImpl implements FacturaService {
         }
 
         // Delega en el dominio Pedidos la validación de estado y el cambio a FACTURADO.
-        Pedido pedido = pedidoService.marcarComoFacturado(pedidoId);
+        Pedido pedido = pedidoAPI.marcarComoFacturado(pedidoId);
 
         BigDecimal subtotal = pedido.getTotal();
         BigDecimal impuestos = subtotal.multiply(TASA_IVA).setScale(2, RoundingMode.HALF_UP);

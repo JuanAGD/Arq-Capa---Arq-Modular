@@ -4,6 +4,7 @@ import co.usta.taller_monolito.exception.BusinessException;
 import co.usta.taller_monolito.exception.ResourceNotFoundException;
 import co.usta.taller_monolito.inventario.api.InventarioAPI;
 import co.usta.taller_monolito.inventario.model.Producto;
+import co.usta.taller_monolito.pedido.api.PedidoAPI;
 import co.usta.taller_monolito.pedido.dto.PedidoItemRequest;
 import co.usta.taller_monolito.pedido.dto.PedidoRequest;
 import co.usta.taller_monolito.pedido.dto.PedidoResponse;
@@ -26,7 +27,7 @@ import java.util.List;
  */
 @Service
 @RequiredArgsConstructor
-public class PedidoServiceImpl implements PedidoService {
+public class PedidoServiceImpl implements PedidoService, PedidoAPI {
 
     private final PedidoRepository pedidoRepository;
     private final InventarioAPI inventario;

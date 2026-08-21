@@ -16,9 +16,4 @@ public interface PedidoService {
 
     PedidoResponse cancelarPedido(Long pedidoId);
 
-    /**
-     * Usado internamente por el dominio Facturas para marcar el pedido como facturado.
-     * Lanza BusinessException si el pedido no está en un estado facturable.
-     */
-    Pedido marcarComoFacturado(Long pedidoId);
 }
