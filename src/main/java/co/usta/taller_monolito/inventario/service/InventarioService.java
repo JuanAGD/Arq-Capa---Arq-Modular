@@ -1,8 +1,8 @@
-package co.usta.taller_monolito.service;
+package co.usta.taller_monolito.inventario.service;
 
-import co.usta.taller_monolito.dto.ProductoRequest;
-import co.usta.taller_monolito.dto.ProductoResponse;
-import co.usta.taller_monolito.model.Producto;
+import co.usta.taller_monolito.inventario.dto.ProductoRequest;
+import co.usta.taller_monolito.inventario.dto.ProductoResponse;
+import co.usta.taller_monolito.inventario.model.Producto;
 
 import java.util.List;
 
@@ -15,17 +15,4 @@ public interface InventarioService {
     ProductoResponse obtenerProducto(Long productoId);
 
     ProductoResponse reponerStock(Long productoId, int cantidad);
-
-    /**
-     * Usado internamente por otros dominios (p. ej. Pedidos) para validar disponibilidad
-     * y descontar stock de forma atómica. Lanza StockInsuficienteException si no hay
-     * unidades suficientes.
-     */
-    Producto descontarStock(Long productoId, int cantidad);
-
-    /**
-     * Usado internamente por otros dominios (p. ej. Pedidos) para devolver stock,
-     * por ejemplo al cancelar un pedido.
-     */
-    void restituirStock(Long productoId, int cantidad);
 }

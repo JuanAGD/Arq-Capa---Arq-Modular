@@ -1,13 +1,14 @@
-package co.usta.taller_monolito.service.impl;
+package co.usta.taller_monolito.inventario.service.impl;
 
 import co.usta.taller_monolito.exception.BusinessException;
 import co.usta.taller_monolito.exception.ResourceNotFoundException;
 import co.usta.taller_monolito.exception.StockInsuficienteException;
-import co.usta.taller_monolito.dto.ProductoRequest;
-import co.usta.taller_monolito.dto.ProductoResponse;
-import co.usta.taller_monolito.model.Producto;
-import co.usta.taller_monolito.repository.ProductoRepository;
-import co.usta.taller_monolito.service.InventarioService;
+import co.usta.taller_monolito.inventario.api.InventarioAPI;
+import co.usta.taller_monolito.inventario.dto.ProductoRequest;
+import co.usta.taller_monolito.inventario.dto.ProductoResponse;
+import co.usta.taller_monolito.inventario.model.Producto;
+import co.usta.taller_monolito.inventario.repository.ProductoRepository;
+import co.usta.taller_monolito.inventario.service.InventarioService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -16,7 +17,7 @@ import java.util.List;
 
 @Service
 @RequiredArgsConstructor
-public class InventarioServiceImpl implements InventarioService {
+public class InventarioServiceImpl implements InventarioService, InventarioAPI {
 
     private final ProductoRepository productoRepository;
 

@@ -1,9 +1,9 @@
-package co.usta.taller_monolito.controller;
+package co.usta.taller_monolito.inventario.controller;
 
-import co.usta.taller_monolito.dto.AjusteStockRequest;
-import co.usta.taller_monolito.dto.ProductoRequest;
-import co.usta.taller_monolito.dto.ProductoResponse;
-import co.usta.taller_monolito.service.InventarioService;
+import co.usta.taller_monolito.inventario.dto.AjusteStockRequest;
+import co.usta.taller_monolito.inventario.dto.ProductoRequest;
+import co.usta.taller_monolito.inventario.dto.ProductoResponse;
+import co.usta.taller_monolito.inventario.service.InventarioService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;

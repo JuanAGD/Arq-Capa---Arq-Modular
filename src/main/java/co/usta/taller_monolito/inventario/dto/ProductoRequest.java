@@ -1,4 +1,4 @@
-package co.usta.taller_monolito.dto;
+package co.usta.taller_monolito.inventario.dto;
 
 import jakarta.validation.constraints.DecimalMin;
 import jakarta.validation.constraints.NotBlank;

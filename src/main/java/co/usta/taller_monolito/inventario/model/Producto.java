@@ -1,4 +1,4 @@
-package co.usta.taller_monolito.model;
+package co.usta.taller_monolito.inventario.model;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;

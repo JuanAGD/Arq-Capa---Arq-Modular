@@ -1,6 +1,6 @@
-package co.usta.taller_monolito.dto;
+package co.usta.taller_monolito.inventario.dto;
 
-import co.usta.taller_monolito.model.Producto;
+import co.usta.taller_monolito.inventario.model.Producto;
 
 import java.math.BigDecimal;
 
